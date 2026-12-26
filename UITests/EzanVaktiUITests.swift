@@ -41,7 +41,7 @@ final class EzanVaktiUITests: XCTestCase {
     }
 
     private func launch(language: String) {
-        app.launchArguments = ["-AppleLanguages", "(\(language))"]
+        app.launchArguments = ["-AppleLanguages", "(\(language))", "-ShowInDock", "YES"]
         app.launch()
     }
 

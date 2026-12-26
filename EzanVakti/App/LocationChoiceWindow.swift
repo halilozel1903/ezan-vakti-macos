@@ -2,6 +2,11 @@ import AppKit
 import SwiftUI
 
 @MainActor final class EzanVaktiDelegate: NSObject, NSApplicationDelegate {
+    /// The UI tests start the app with `-ShowInDock YES`, because they can't activate an app without a Dock icon.
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        if UserDefaults.standard.bool(forKey: "ShowInDock") { NSApp.setActivationPolicy(.regular) }
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         if PrayerStore.shared.needsLocationChoice {
             LocationChoiceWindow.shared.show()
