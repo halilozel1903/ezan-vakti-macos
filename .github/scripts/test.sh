@@ -18,5 +18,6 @@ for test in json.load(open("build/attachments/manifest.json")):
         if name.endswith(".png"):
             shutil.copy(f"build/attachments/{file['exportedFileName']}", f"screenshots/{name}")
 PY
+xcrun xcresulttool get test-results summary --path build/tests.xcresult | grep -A40 failureText || true
 ls screenshots
 exit "${status:-0}"
