@@ -8,21 +8,30 @@
 
 /* Begin PBXBuildFile section */
 		07EB184CCDE158343F212AB8 /* LocationChoiceWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83F697EA4B5468C167F608AA /* LocationChoiceWindow.swift */; };
+		08A9497B13E5B2AC1AD1FEB9 /* PlaceResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 083E4E70C910C5BE88242924 /* PlaceResolver.swift */; };
+		11A256FD2EB2C98E43E0BB79 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1C860ECCB8033D97734CD458 /* Localizable.xcstrings */; };
+		143CA50EE027E639772ED292 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1C860ECCB8033D97734CD458 /* Localizable.xcstrings */; };
 		2364AE636318AF348C1AC9F4 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 7901AF82B3722F23341B5AED /* AppIcon.icns */; };
 		2B71E1E256FBF96086CD0D0E /* PrayerModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D69FE89E459BF91D3C99D23 /* PrayerModels.swift */; };
-		3748F5FB6FE9760A94414DB9 /* PrayerScheduleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45372664A58987939CD1E78C /* PrayerScheduleTests.swift */; };
+		408DA31C57DEAA5C8A7F90A9 /* Localized.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5255F0873D9C0E3A2B382A85 /* Localized.swift */; };
+		46D38ABCEF7739DAB4690689 /* Places.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E89248AED652884EBE6191C /* Places.swift */; };
 		4BF58A4DB88C0D32D1965B4A /* PrayerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FAA4EB8805D5E5727872991 /* PrayerStore.swift */; };
+		57C84C453ED9ADC36E0BC488 /* Places.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E89248AED652884EBE6191C /* Places.swift */; };
 		58682DAC7B7D5B2300656F19 /* PrayerModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D69FE89E459BF91D3C99D23 /* PrayerModels.swift */; };
+		72DB4CD7715FF5BB3C0D9AC1 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 18739C8F6560C0493FD30B5D /* InfoPlist.xcstrings */; };
 		736543B563D9FE1BD6942BA8 /* PrayerPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44254BD95CE56ED132A3C77F /* PrayerPanel.swift */; };
 		73D8116293C50F7E3CFE592E /* PrayerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0955ACF85CBA91F26F27AA80 /* PrayerService.swift */; };
 		7F7ED73F2EE13F3C5FDDC264 /* EzanVaktiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68F9798626B3F48804CF2C49 /* EzanVaktiApp.swift */; };
+		8AA81808B4D8D46DC99393FA /* EzanVaktiUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C34B05AF84C180ADC34E0BF4 /* EzanVaktiUITests.swift */; };
+		924A175062B9A8CA3F9AD30F /* Localized.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5255F0873D9C0E3A2B382A85 /* Localized.swift */; };
+		A400E3F0752613AEC9283E65 /* PlaceList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 318F826F8077DDECBEFEF732 /* PlaceList.swift */; };
 		B9A9C68D69F972952E51441C /* EzanWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1A206A3AEBFBD8C293C2651 /* EzanWidget.swift */; };
 		CD770670BE5F7CA17A0D7B04 /* EzanWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5E0D0E3858E5575339B88937 /* EzanWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		F7720AFD4C35BA1F0DE22B50 /* PrayerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0955ACF85CBA91F26F27AA80 /* PrayerService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		1555F39B8AE5700C8A3ECB5E /* PBXContainerItemProxy */ = {
+		2181B2DB57BBB37C9EDCD9DD /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 8E74D9C79CFB7C3FD1343A77 /* Project object */;
 			proxyType = 1;
@@ -53,9 +62,14 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		083E4E70C910C5BE88242924 /* PlaceResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceResolver.swift; sourceTree = "<group>"; };
 		0955ACF85CBA91F26F27AA80 /* PrayerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerService.swift; sourceTree = "<group>"; };
+		18739C8F6560C0493FD30B5D /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		1C860ECCB8033D97734CD458 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		1E89248AED652884EBE6191C /* Places.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Places.swift; sourceTree = "<group>"; };
+		318F826F8077DDECBEFEF732 /* PlaceList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceList.swift; sourceTree = "<group>"; };
 		44254BD95CE56ED132A3C77F /* PrayerPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerPanel.swift; sourceTree = "<group>"; };
-		45372664A58987939CD1E78C /* PrayerScheduleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerScheduleTests.swift; sourceTree = "<group>"; };
+		5255F0873D9C0E3A2B382A85 /* Localized.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localized.swift; sourceTree = "<group>"; };
 		5E0D0E3858E5575339B88937 /* EzanWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = EzanWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		68F9798626B3F48804CF2C49 /* EzanVaktiApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EzanVaktiApp.swift; sourceTree = "<group>"; };
 		6FAA4EB8805D5E5727872991 /* PrayerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerStore.swift; sourceTree = "<group>"; };
@@ -63,8 +77,9 @@
 		7D69FE89E459BF91D3C99D23 /* PrayerModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerModels.swift; sourceTree = "<group>"; };
 		83F697EA4B5468C167F608AA /* LocationChoiceWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationChoiceWindow.swift; sourceTree = "<group>"; };
 		B1A206A3AEBFBD8C293C2651 /* EzanWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EzanWidget.swift; sourceTree = "<group>"; };
+		C34B05AF84C180ADC34E0BF4 /* EzanVaktiUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EzanVaktiUITests.swift; sourceTree = "<group>"; };
 		D2A148B3B314CEEB1DE0FC77 /* EzanVakti.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EzanVakti.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		FD53B49423E804C246CC6BD1 /* EzanVaktiTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EzanVaktiTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E0577E1AC16B02B519CA1410 /* EzanVaktiUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EzanVaktiUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -77,22 +92,13 @@
 			path = EzanVakti/Resources;
 			sourceTree = "<group>";
 		};
-		125E855850150205B74140D0 /* Tests */ = {
-			isa = PBXGroup;
-			children = (
-				45372664A58987939CD1E78C /* PrayerScheduleTests.swift */,
-			);
-			name = Tests;
-			path = EzanVakti/Tests;
-			sourceTree = "<group>";
-		};
 		3F51664A4F45E2F55576F9F2 = {
 			isa = PBXGroup;
 			children = (
 				4936CD17E9157D477C2A5BBC /* App */,
 				0C2742BD766DD38C9E1D9908 /* Resources */,
 				8CA6DE341F605AD1F2C4EACF /* Shared */,
-				125E855850150205B74140D0 /* Tests */,
+				ECD8042843EBAE44570073FA /* UITests */,
 				BB2405CC49EFD4FC9BA2FCED /* Widget */,
 				DA67CC9DBEB959FB5A5AC9B7 /* Products */,
 			);
@@ -102,7 +108,10 @@
 			isa = PBXGroup;
 			children = (
 				68F9798626B3F48804CF2C49 /* EzanVaktiApp.swift */,
+				18739C8F6560C0493FD30B5D /* InfoPlist.xcstrings */,
 				83F697EA4B5468C167F608AA /* LocationChoiceWindow.swift */,
+				318F826F8077DDECBEFEF732 /* PlaceList.swift */,
+				083E4E70C910C5BE88242924 /* PlaceResolver.swift */,
 				44254BD95CE56ED132A3C77F /* PrayerPanel.swift */,
 				6FAA4EB8805D5E5727872991 /* PrayerStore.swift */,
 			);
@@ -113,6 +122,9 @@
 		8CA6DE341F605AD1F2C4EACF /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				1C860ECCB8033D97734CD458 /* Localizable.xcstrings */,
+				5255F0873D9C0E3A2B382A85 /* Localized.swift */,
+				1E89248AED652884EBE6191C /* Places.swift */,
 				7D69FE89E459BF91D3C99D23 /* PrayerModels.swift */,
 				0955ACF85CBA91F26F27AA80 /* PrayerService.swift */,
 			);
@@ -133,10 +145,18 @@
 			isa = PBXGroup;
 			children = (
 				D2A148B3B314CEEB1DE0FC77 /* EzanVakti.app */,
-				FD53B49423E804C246CC6BD1 /* EzanVaktiTests.xctest */,
+				E0577E1AC16B02B519CA1410 /* EzanVaktiUITests.xctest */,
 				5E0D0E3858E5575339B88937 /* EzanWidget.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		ECD8042843EBAE44570073FA /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				C34B05AF84C180ADC34E0BF4 /* EzanVaktiUITests.swift */,
+			);
+			path = UITests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -162,29 +182,30 @@
 			productReference = D2A148B3B314CEEB1DE0FC77 /* EzanVakti.app */;
 			productType = "com.apple.product-type.application";
 		};
-		6D5A4223769A7116C271D297 /* EzanVaktiTests */ = {
+		A9391118A0CD3502FC2B6813 /* EzanVaktiUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 404DA06263F810F25834857A /* Build configuration list for PBXNativeTarget "EzanVaktiTests" */;
+			buildConfigurationList = 6E00AE8208C1901341EB14B4 /* Build configuration list for PBXNativeTarget "EzanVaktiUITests" */;
 			buildPhases = (
-				7C8BD014F46AAF1391BEA491 /* Sources */,
+				5F05D50BFFEDF393D62FBD78 /* Sources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				9D85F1EB169D6B4D8E19D31F /* PBXTargetDependency */,
+				315C19C2B4FBF339BAD594C4 /* PBXTargetDependency */,
 			);
-			name = EzanVaktiTests;
+			name = EzanVaktiUITests;
 			packageProductDependencies = (
 			);
-			productName = EzanVaktiTests;
-			productReference = FD53B49423E804C246CC6BD1 /* EzanVaktiTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
+			productName = EzanVaktiUITests;
+			productReference = E0577E1AC16B02B519CA1410 /* EzanVaktiUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 		C3AF216931814248CFF976DF /* EzanWidget */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 129D427D31CF53B35CA170D4 /* Build configuration list for PBXNativeTarget "EzanWidget" */;
 			buildPhases = (
 				29678BFE999481917251E162 /* Sources */,
+				BC07B5CD34A7D85F78FFB573 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -204,15 +225,16 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					2AF9C27DC82DBFF6514AB4A8 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
-					6D5A4223769A7116C271D297 = {
+					A9391118A0CD3502FC2B6813 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
+						TestTargetID = 2AF9C27DC82DBFF6514AB4A8;
 					};
 					C3AF216931814248CFF976DF = {
 						DevelopmentTeam = "";
@@ -221,11 +243,12 @@
 				};
 			};
 			buildConfigurationList = AB61DB5902EE815AA788587D /* Build configuration list for PBXProject "EzanVakti" */;
-			developmentRegion = en;
+			developmentRegion = tr;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
 				en,
+				tr,
 			);
 			mainGroup = 3F51664A4F45E2F55576F9F2;
 			minimizedProjectReferenceProxies = 1;
@@ -236,17 +259,27 @@
 			targets = (
 				2AF9C27DC82DBFF6514AB4A8 /* EzanVakti */,
 				C3AF216931814248CFF976DF /* EzanWidget */,
-				6D5A4223769A7116C271D297 /* EzanVaktiTests */,
+				A9391118A0CD3502FC2B6813 /* EzanVaktiUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		BC07B5CD34A7D85F78FFB573 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				143CA50EE027E639772ED292 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		FC8B04E8F6614AD0E967585C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				2364AE636318AF348C1AC9F4 /* AppIcon.icns in Resources */,
+				72DB4CD7715FF5BB3C0D9AC1 /* InfoPlist.xcstrings in Resources */,
+				11A256FD2EB2C98E43E0BB79 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -258,6 +291,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				B9A9C68D69F972952E51441C /* EzanWidget.swift in Sources */,
+				924A175062B9A8CA3F9AD30F /* Localized.swift in Sources */,
+				57C84C453ED9ADC36E0BC488 /* Places.swift in Sources */,
 				2B71E1E256FBF96086CD0D0E /* PrayerModels.swift in Sources */,
 				F7720AFD4C35BA1F0DE22B50 /* PrayerService.swift in Sources */,
 			);
@@ -268,7 +303,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				7F7ED73F2EE13F3C5FDDC264 /* EzanVaktiApp.swift in Sources */,
+				408DA31C57DEAA5C8A7F90A9 /* Localized.swift in Sources */,
 				07EB184CCDE158343F212AB8 /* LocationChoiceWindow.swift in Sources */,
+				A400E3F0752613AEC9283E65 /* PlaceList.swift in Sources */,
+				08A9497B13E5B2AC1AD1FEB9 /* PlaceResolver.swift in Sources */,
+				46D38ABCEF7739DAB4690689 /* Places.swift in Sources */,
 				58682DAC7B7D5B2300656F19 /* PrayerModels.swift in Sources */,
 				736543B563D9FE1BD6942BA8 /* PrayerPanel.swift in Sources */,
 				73D8116293C50F7E3CFE592E /* PrayerService.swift in Sources */,
@@ -276,11 +315,11 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		7C8BD014F46AAF1391BEA491 /* Sources */ = {
+		5F05D50BFFEDF393D62FBD78 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3748F5FB6FE9760A94414DB9 /* PrayerScheduleTests.swift in Sources */,
+				8AA81808B4D8D46DC99393FA /* EzanVaktiUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -292,10 +331,10 @@
 			target = C3AF216931814248CFF976DF /* EzanWidget */;
 			targetProxy = FA0FFB3F9C5530E089EFC4D8 /* PBXContainerItemProxy */;
 		};
-		9D85F1EB169D6B4D8E19D31F /* PBXTargetDependency */ = {
+		315C19C2B4FBF339BAD594C4 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 2AF9C27DC82DBFF6514AB4A8 /* EzanVakti */;
-			targetProxy = 1555F39B8AE5700C8A3ECB5E /* PBXContainerItemProxy */;
+			targetProxy = 2181B2DB57BBB37C9EDCD9DD /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -331,23 +370,6 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.halilozel.EzanVakti.Widget;
 				SDKROOT = macosx;
-			};
-			name = Release;
-		};
-		40B73886467ED13B0FB3EBA3 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				COMBINE_HIDPI_IMAGES = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@loader_path/../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.halilozel.EzanVaktiTests;
-				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/EzanVakti.app/Contents/MacOS/EzanVakti";
 			};
 			name = Release;
 		};
@@ -405,11 +427,11 @@
 				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
 		};
-		50049122F6FB2EA24F16852C /* Debug */ = {
+		9A234AA01712D8618E7F63A2 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -417,14 +439,14 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@loader_path/../Frameworks",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.halilozel.EzanVaktiTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.halilozel.EzanVaktiUITests;
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/EzanVakti.app/Contents/MacOS/EzanVakti";
+				TEST_TARGET_NAME = EzanVakti;
 			};
-			name = Debug;
+			name = Release;
 		};
 		A479123BF39348A2DDC151E6 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -504,7 +526,7 @@
 				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
@@ -522,6 +544,23 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.halilozel.EzanVakti.Widget;
 				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		F9E293DF611B947E355C704F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.halilozel.EzanVaktiUITests;
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = EzanVakti;
 			};
 			name = Debug;
 		};
@@ -546,11 +585,11 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		404DA06263F810F25834857A /* Build configuration list for PBXNativeTarget "EzanVaktiTests" */ = {
+		6E00AE8208C1901341EB14B4 /* Build configuration list for PBXNativeTarget "EzanVaktiUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				50049122F6FB2EA24F16852C /* Debug */,
-				40B73886467ED13B0FB3EBA3 /* Release */,
+				F9E293DF611B947E355C704F /* Debug */,
+				9A234AA01712D8618E7F63A2 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

@@ -1,50 +1,67 @@
 # Ezan Vakti for macOS
 
-A native Turkish prayer times app for the macOS menu bar, with small, medium, and large desktop widgets. It shows the current prayer period, the next prayer, a live countdown, and all six daily times. Choose any of Istanbul's 39 districts or grant location permission to use your current position within Istanbul. Avcılar is the fallback when no location is available.
+[![CI](https://github.com/halilozel1903/ezan-vakti-macos/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/ezan-vakti-macos/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/halilozel1903/ezan-vakti-macos)](https://github.com/halilozel1903/ezan-vakti-macos/releases/latest)
+![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
+![SwiftUI](https://img.shields.io/badge/UI-SwiftUI-0A84FF)
+![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-## Requirements
+Prayer times for Türkiye in the menu bar of your Mac, with desktop widgets. In Turkish and English.
 
-- macOS 14 or newer
-- Internet access when downloading fresh prayer times
-- Xcode 15 or newer and [XcodeGen](https://github.com/yonaskolb/XcodeGen) to build from source
+| The times in English | The times in Turkish | Choose a place |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/panel-en.png" width="220" alt="The times in English"> | <img src="docs/screenshots/panel-tr.png" width="220" alt="The times in Turkish"> | <img src="docs/screenshots/place.png" width="220" alt="Choose a place"> |
 
-## Run the packaged app
+## Features
 
-Unzip `EzanVakti-macOS.zip`, then open `EzanVakti.app`. The app appears in the menu bar as a moon with the next prayer and minutes remaining. The first launch opens a Turkish location chooser. Click the menu bar item to see the full schedule or change districts. In macOS, add the **Ezan Vakti** widget from the desktop or Notification Center widget gallery after opening the app once. Clicking any widget opens the location chooser.
+- The next prayer and the time that is left are always in the menu bar.
+- A click shows the six times of the day, with a countdown and the progress since the last prayer.
+- All 81 provinces, and the 39 districts of Istanbul. Search without Turkish letters, or use your location.
+- Small, medium and large widgets for the desktop and Notification Center.
+- The times of this month and the next one are stored, so the app also works offline. It looks for new times twice a day.
+- No account, no ads and no analytics.
 
-When updating from an earlier build, quit older copies of Ezan Vakti and keep one installed copy, preferably in `~/Applications`. Xcode build products and extracted copies can register competing widget extensions. The widget keeps its original kind so existing desktop widgets can load the new version. If macOS still shows an old rendering, remove that widget, open the new app, then add **Ezan Vakti** again from the widget gallery.
+## Install
 
-The included app is locally signed for development, not notarized for public distribution. macOS may require you to use **Open** from the Finder context menu on another Mac. For reliable widget data sharing across machines, build and sign both targets with your own Apple development team and enable the App Groups capability for `group.com.halilozel.EzanVakti`.
+Download the zip from the [latest release](https://github.com/halilozel1903/ezan-vakti-macos/releases/latest), unzip it and move `EzanVakti.app` to your Applications folder. The app is not notarized: the first time, macOS blocks it, and you allow it in **System Settings → Privacy & Security → Open Anyway**.
+
+To add a widget, open the app once. Then choose **Edit Widgets** in the menu of the desktop and search for **Ezan Vakti**. If a widget still looks old after an update, remove it and add it again.
 
 ## Build from source
 
-```sh
-brew install xcodegen
-xcodegen generate
-open EzanVakti.xcodeproj
+You need Xcode 16 or later. Open `EzanVakti.xcodeproj` and choose your development team for the targets **EzanVakti** and **EzanWidget**. The app shares the times with the widget through an app group. If the group is not available for your team, change `group.com.halilozel.EzanVakti` in both entitlement files and in [`PrayerModels.swift`](EzanVakti/Shared/PrayerModels.swift).
+
+The project file comes from [`project.yml`](project.yml). After a change there, run `xcodegen generate` ([XcodeGen](https://github.com/yonaskolb/XcodeGen)).
+
+## How it is built
+
+| Part | What is in it |
+|---|---|
+| [`EzanVakti/App`](EzanVakti/App) | The menu bar app, the panel, the list of places and the location |
+| [`EzanVakti/Widget`](EzanVakti/Widget) | The WidgetKit extension |
+| [`EzanVakti/Shared`](EzanVakti/Shared) | The schedule, the places, the AlAdhan client and the texts in both languages |
+| [`Tests`](Tests) | Tests of the schedule, the places and the client |
+| [`UITests`](UITests) | A test that chooses a place and reads the live times |
+
+The shared code doesn't import SwiftUI, so its tests also run on Linux:
+
+```bash
+swift test
 ```
 
-In Xcode, select your development team for both **EzanVakti** and **EzanWidget**. Set unique bundle identifiers and change the shared App Group identifier in both entitlement files and `Shared/PrayerModels.swift` if the existing identifiers are unavailable to your team. Then build and run the **EzanVakti** scheme.
+## Where the times come from
 
-For a local unsigned build:
+The times come from the [AlAdhan API](https://aladhan.com/prayer-times-api) with method 13, which AlAdhan calls "Diyanet İşleri Başkanlığı, Turkey (experimental)". They are calculated and can differ from the official timetable of the [Diyanet](https://namazvakitleri.diyanet.gov.tr/) by some minutes.
 
-```sh
-xcodebuild -project EzanVakti.xcodeproj -scheme EzanVakti \
-  -configuration Release -derivedDataPath work/DerivedData \
-  CODE_SIGNING_ALLOWED=NO build
-```
+The app sends the coordinates of your place to AlAdhan, and the name of the place to Apple to find the coordinates. It uses your location only after you allow it.
 
-## Prayer time source and privacy
+## Contributing
 
-Times come from the [AlAdhan calendar API](https://aladhan.com/prayer-times-api), using calculation method 13, labeled **Diyanet İşleri Başkanlığı, Turkey (experimental)** by that service. These are calculated times and should not be described as the official Diyanet timetable. The [official Diyanet API](https://awqatsalah.diyanet.gov.tr/) requires registration and authenticated access.
+Issues and pull requests are welcome.
 
-The app sends the selected district's coordinates, or your current coordinates after you grant location permission, to AlAdhan to retrieve the calendar. Apple's geocoder resolves district names. The downloaded current and next month are cached locally and shared with the widget. If the widget cannot read a cached schedule, it downloads Avcılar times itself so it does not remain empty. There are no analytics or account requirements. When offline, previously downloaded times remain available. The app and widget refresh cached times after 12 hours when running.
+If this project helps you, you can [buy me a coffee](https://www.buymeacoffee.com/halilozel1903).
 
-## Project layout
+## License
 
-- `EzanVakti/App`: menu bar app, location handling, and Turkish interface
-- `EzanVakti/Widget`: WidgetKit extension
-- `EzanVakti/Shared`: prayer models, Istanbul time calculations, and API client
-- `EzanVakti/Tests`: schedule boundary checks
-
-The interface and system permission message are Turkish. Source code, repository history, and documentation are English.
+The code is available under the [MIT License](LICENSE).

@@ -10,27 +10,20 @@ private enum Palette {
 
 struct PrayerPanel: View {
     @ObservedObject var store: PrayerStore
-    @State private var search = ""
-
-    private var districts: [String] {
-        search.isEmpty ? IstanbulDistricts.all : IstanbulDistricts.all.filter {
-            $0.range(of: search, options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "tr_TR")) != nil
-        }
-    }
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 30)) { timeline in
+        TimelineView(.everyMinute) { timeline in
             let now = timeline.date
             VStack(spacing: 0) {
                 header(now: now)
-                if store.showingDistricts {
-                    districtPicker
+                if store.showingPlaces {
+                    placePicker
                 } else {
                     mainContent(now: now)
                 }
                 footer
             }
-            .frame(width: 390, height: 570)
+            .frame(width: 390, height: 640)
             .background {
                 LinearGradient(colors: [Palette.navy, Palette.deep, Palette.navy], startPoint: .topLeading, endPoint: .bottomTrailing)
             }
@@ -50,7 +43,7 @@ struct PrayerPanel: View {
             }
             Spacer()
             Button {
-                store.showingDistricts.toggle()
+                store.showingPlaces.toggle()
             } label: {
                 HStack(spacing: 5) {
                     Image(systemName: "location.fill").font(.system(size: 10))
@@ -62,7 +55,7 @@ struct PrayerPanel: View {
                 .background(.white.opacity(0.1), in: Capsule())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("İlçe seç")
+            .accessibilityLabel("Yer seç")
         }
         .padding(.horizontal, 24).padding(.top, 24).padding(.bottom, 16)
     }
@@ -89,7 +82,7 @@ struct PrayerPanel: View {
     }
 
     private func hero(snapshot: PrayerSnapshot, next: PrayerMoment, now: Date) -> some View {
-        let minutes = max(0, Int(ceil(next.date.timeIntervalSince(now) / 60)))
+        let minutes = remainingMinutes(from: now, to: next.date)
         let hours = minutes / 60
         let remainder = minutes % 60
         return VStack(spacing: 10) {
@@ -156,12 +149,12 @@ struct PrayerPanel: View {
                     Spacer()
                     Text(day.time(for: prayer)).font(.system(size: 13, weight: .semibold, design: .rounded)).monospacedDigit()
                     if let instant, instant > now {
-                        Text("\(Int(ceil(instant.timeIntervalSince(now) / 60))) dk")
+                        Text(verbatim: remainingText(from: now, to: instant))
                             .font(.system(size: 10)).foregroundStyle(isNext ? Palette.gold : Palette.muted)
-                            .frame(width: 55, alignment: .trailing)
+                            .frame(width: 72, alignment: .trailing)
                     } else {
                         Text("GEÇTİ").font(.system(size: 9, weight: .medium)).foregroundStyle(Palette.muted.opacity(0.6))
-                            .frame(width: 55, alignment: .trailing)
+                            .frame(width: 72, alignment: .trailing)
                     }
                 }
                 .padding(.horizontal, 10).frame(height: 36)
@@ -171,42 +164,28 @@ struct PrayerPanel: View {
         .padding(.horizontal, 26).padding(.top, 20)
     }
 
-    private var districtPicker: some View {
+    private var placePicker: some View {
         VStack(spacing: 12) {
-            Text("İlçeni seç").font(.system(size: 25, weight: .semibold, design: .rounded))
+            Text("Yer seç").font(.system(size: 25, weight: .semibold, design: .rounded))
                 .frame(maxWidth: .infinity, alignment: .leading)
-            Text("İstanbul’un 39 ilçesinden birini seç veya konumuna izin ver. Bulunamazsa Avcılar gösterilir.")
+            Text("Konumunuza izin verin ya da bir il veya İstanbul ilçesi seçin.")
                 .font(.system(size: 12)).foregroundStyle(Palette.muted).frame(maxWidth: .infinity, alignment: .leading)
             Button { store.location.request() } label: {
                 Label("Konumumu kullan", systemImage: "location.north.fill")
                     .font(.system(size: 13, weight: .semibold)).frame(maxWidth: .infinity).padding(11)
                     .background(Palette.gold, in: RoundedRectangle(cornerRadius: 12)).foregroundStyle(Palette.navy)
-            }.buttonStyle(.plain)
-            Text("İzin verirsen konumun vakitleri almak için AlAdhan servisine gönderilir.")
+            }
+            .buttonStyle(.plain)
+            PlaceList(store: store)
+            if store.loading { ProgressView().controlSize(.small).tint(Palette.gold) }
+            if let error = store.errorMessage {
+                Text(verbatim: error).font(.system(size: 11)).foregroundStyle(.orange)
+            }
+            Text("Koordinatlar yalnızca vakitleri almak için AlAdhan’a gönderilir.")
                 .font(.system(size: 10)).foregroundStyle(Palette.muted)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            TextField("İlçe ara", text: $search).textFieldStyle(.roundedBorder)
-            ScrollView {
-                LazyVStack(spacing: 2) {
-                    ForEach(districts, id: \.self) { district in
-                        Button {
-                            Task { await store.select(district) }
-                        } label: {
-                            HStack {
-                                Text(district)
-                                Spacer()
-                                if district == store.snapshot?.district { Image(systemName: "checkmark").foregroundStyle(Palette.gold) }
-                            }
-                            .font(.system(size: 13)).padding(.horizontal, 10).frame(height: 31)
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-            }
-            if store.loading { ProgressView().tint(Palette.gold) }
-            if let error = store.errorMessage { Text(error).font(.system(size: 11)).foregroundStyle(.orange) }
         }
+        .environment(\.colorScheme, .dark)
         .padding(.horizontal, 24).frame(maxHeight: .infinity, alignment: .top)
     }
 
@@ -218,10 +197,12 @@ struct PrayerPanel: View {
             Button { Task { await store.reload() } } label: {
                 Image(systemName: "arrow.clockwise")
             }
+            .accessibilityLabel("Vakitleri yenile")
             .help("Vakitleri yenile")
             Button { NSApplication.shared.terminate(nil) } label: {
                 Image(systemName: "power")
             }
+            .accessibilityLabel("Çıkış")
             .help("Çıkış")
         }
         .buttonStyle(.plain).foregroundStyle(Palette.muted)

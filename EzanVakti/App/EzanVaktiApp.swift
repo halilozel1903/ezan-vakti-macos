@@ -8,13 +8,16 @@ import SwiftUI
         MenuBarExtra {
             PrayerPanel(store: store)
         } label: {
-            TimelineView(.periodic(from: .now, by: 30)) { timeline in
-                if let next = store.snapshot?.next(after: timeline.date) {
-                    let minutes = max(0, Int(ceil(next.date.timeIntervalSince(timeline.date) / 60)))
-                    Label("\(next.prayer.title) \(minutes) dk", systemImage: "moon.stars.fill")
-                } else {
-                    Label("Ezan Vakti", systemImage: "moon.stars.fill")
+            // No TimelineView here: on macOS 27 it draws the label of a MenuBarExtra again without an end.
+            if let next = store.snapshot?.next(after: store.now) {
+                Label {
+                    Text(verbatim: "\(next.prayer.title) \(remainingText(from: store.now, to: next.date))")
+                } icon: {
+                    Image(systemName: "moon.stars.fill")
                 }
+                .labelStyle(.titleAndIcon)
+            } else {
+                Label("Ezan Vakti", systemImage: "moon.stars.fill")
             }
         }
         .menuBarExtraStyle(.window)

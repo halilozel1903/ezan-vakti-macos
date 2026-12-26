@@ -1,0 +1,23 @@
+{
+  "sourceLanguage": "tr",
+  "strings": {
+    "NSLocationWhenInUseUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your location is used to show the prayer times of the place you are in."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulunduğunuz yeri belirleyip doğru namaz vakitlerini göstermek için konumunuz kullanılır."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
