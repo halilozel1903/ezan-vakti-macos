@@ -1,19 +1,22 @@
 import Foundation
 
-enum Prayer: String, CaseIterable, Codable, Identifiable {
+enum Prayer: String, CaseIterable, Codable, Identifiable, Sendable {
     case imsak, gunes, ogle, ikindi, aksam, yatsi
 
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .imsak: "İmsak"
-        case .gunes: "Güneş"
-        case .ogle: "Öğle"
-        case .ikindi: "İkindi"
-        case .aksam: "Akşam"
-        case .yatsi: "Yatsı"
+        case .imsak: localized("İmsak")
+        case .gunes: localized("Güneş")
+        case .ogle: localized("Öğle")
+        case .ikindi: localized("İkindi")
+        case .aksam: localized("Akşam")
+        case .yatsi: localized("Yatsı")
         }
     }
+    /// "İKİNDİ" and not "İKINDI": capitals depend on the language.
+    func capitals(in locale: Locale = .app) -> String { title.uppercased(with: locale) }
+
     var symbol: String {
         switch self {
         case .imsak: "moon.stars.fill"
@@ -36,7 +39,7 @@ enum Prayer: String, CaseIterable, Codable, Identifiable {
     }
 }
 
-struct PrayerDay: Codable, Equatable {
+struct PrayerDay: Codable, Equatable, Sendable {
     let date: String
     let times: [Prayer: String]
 
@@ -48,7 +51,7 @@ struct PrayerDay: Codable, Equatable {
     }
 }
 
-struct PrayerMoment {
+struct PrayerMoment: Sendable {
     let prayer: Prayer
     let date: Date
     let clock: String
@@ -79,19 +82,34 @@ enum IstanbulClock {
 
     static func display(_ date: Date, format: String) -> String {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "tr_TR")
+        formatter.locale = .app
         formatter.timeZone = zone
         formatter.dateFormat = format
         return formatter.string(from: date)
     }
 }
 
-struct PrayerSnapshot: Codable {
+/// The time that is left, such as "2 sa 14 dk".
+func remainingText(from now: Date, to date: Date) -> String {
+    let minutes = remainingMinutes(from: now, to: date)
+    return minutes < 60 ? localized("%lld dk", minutes) : localized("%lld sa %lld dk", minutes / 60, minutes % 60)
+}
+
+func remainingMinutes(from now: Date, to date: Date) -> Int {
+    max(0, Int((date.timeIntervalSince(now) / 60).rounded(.up)))
+}
+
+struct PrayerSnapshot: Codable, Sendable {
     var district: String
     var latitude: Double
     var longitude: Double
     var days: [PrayerDay]
     var fetchedAt: Date
+
+    /// Fresh enough to show without asking the server again.
+    func isCurrent(at now: Date) -> Bool {
+        day(for: now) != nil && day(for: IstanbulClock.nextDay(now)) != nil && now.timeIntervalSince(fetchedAt) < 12 * 60 * 60
+    }
 
     func day(for date: Date) -> PrayerDay? { days.first { $0.date == IstanbulClock.dayKey(date) } }
 
@@ -140,16 +158,4 @@ enum SharedSnapshot {
         defaults.set(data, forKey: key)
     }
     static func clear() { defaults.removeObject(forKey: key) }
-}
-
-enum DefaultLocation {
-    static let district = "Avcılar"
-    static let latitude = 40.981196
-    static let longitude = 28.723092
-}
-
-enum IstanbulDistricts {
-    static let all = [
-        "Adalar", "Arnavutköy", "Ataşehir", "Avcılar", "Bağcılar", "Bahçelievler", "Bakırköy", "Başakşehir", "Bayrampaşa", "Beşiktaş", "Beykoz", "Beylikdüzü", "Beyoğlu", "Büyükçekmece", "Çatalca", "Çekmeköy", "Esenler", "Esenyurt", "Eyüpsultan", "Fatih", "Gaziosmanpaşa", "Güngören", "Kadıköy", "Kağıthane", "Kartal", "Küçükçekmece", "Maltepe", "Pendik", "Sancaktepe", "Sarıyer", "Silivri", "Sultanbeyli", "Sultangazi", "Şile", "Şişli", "Tuzla", "Ümraniye", "Üsküdar", "Zeytinburnu"
-    ]
 }

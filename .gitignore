@@ -3,3 +3,6 @@ work/
 outputs/
 *.xcuserstate
 xcuserdata/
+.build/
+build/
+/screenshots/

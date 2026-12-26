@@ -1,5 +1,5 @@
-import Foundation
-import CoreLocation
+import AppKit
+@preconcurrency import CoreLocation
 import SwiftUI
 import WidgetKit
 
@@ -8,11 +8,12 @@ import WidgetKit
     @Published private(set) var snapshot: PrayerSnapshot?
     @Published private(set) var loading = false
     @Published var errorMessage: String?
-    @Published var showingDistricts = false
+    @Published var showingPlaces = false
 
     let location = LocationProvider()
     private let service = PrayerService()
-    private let resolver = DistrictResolver()
+    private let resolver = PlaceResolver()
+    private var refreshTimer: Timer?
 
     init() {
         snapshot = SharedSnapshot.load()
@@ -20,44 +21,54 @@ import WidgetKit
             Task { await self?.useCurrentLocation(place) }
         }
         location.onError = { [weak self] message in
-            Task { await self?.fallbackToAvcilar(message: message) }
+            Task { await self?.locationFailed(message) }
         }
+        WidgetCenter.shared.reloadAllTimelines()
         Task { await refreshIfNeeded() }
+        // The app stays open for weeks, so it looks for new days on its own and when the Mac wakes up.
+        refreshTimer = .scheduledTimer(withTimeInterval: 30 * 60, repeats: true) { [weak self] _ in
+            Task { @MainActor in await self?.refreshIfNeeded() }
+        }
+        NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didWakeNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in await self?.refreshIfNeeded() }
+        }
     }
 
     var needsLocationChoice: Bool { !SharedSnapshot.defaults.bool(forKey: SharedSnapshot.selectedKey) }
 
     func refreshIfNeeded() async {
-        let now = Date()
-        if let snapshot,
-           snapshot.day(for: now) != nil,
-           snapshot.day(for: IstanbulClock.nextDay(now)) != nil,
-           now.timeIntervalSince(snapshot.fetchedAt) < 12 * 60 * 60 {
-            WidgetCenter.shared.reloadAllTimelines()
-            return
-        }
-        let previous = snapshot
-        await load(district: previous?.district ?? DefaultLocation.district,
-                   latitude: previous?.latitude ?? DefaultLocation.latitude,
-                   longitude: previous?.longitude ?? DefaultLocation.longitude)
+        guard !loading, snapshot?.isCurrent(at: .now) != true else { return }
+        await reload()
+        // Without a connection, the stored times of today are still right.
+        if snapshot?.day(for: .now) != nil { errorMessage = nil }
     }
 
-    func select(_ district: String) async {
+    func reload() async {
+        await load(
+            snapshot?.district ?? DefaultLocation.district,
+            latitude: snapshot?.latitude ?? DefaultLocation.latitude,
+            longitude: snapshot?.longitude ?? DefaultLocation.longitude)
+    }
+
+    /// Returns whether the times of the place are on the screen.
+    @discardableResult
+    func select(_ place: String) async -> Bool {
         loading = true
         errorMessage = nil
         do {
-            if district == DefaultLocation.district {
-                await load(district: district, latitude: DefaultLocation.latitude, longitude: DefaultLocation.longitude, explicitSelection: true)
-            } else {
-                let point = try await resolver.coordinate(for: district)
-                await load(district: district, latitude: point.latitude, longitude: point.longitude, explicitSelection: true)
+            var latitude = DefaultLocation.latitude
+            var longitude = DefaultLocation.longitude
+            if place != DefaultLocation.district {
+                let point = try await resolver.coordinate(of: place)
+                (latitude, longitude) = (point.latitude, point.longitude)
             }
-            if errorMessage == nil {
-                showingDistricts = false
-            }
+            return await load(place, latitude: latitude, longitude: longitude, isChoice: true)
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = (error as? PrayerServiceError ?? .unknownPlace).localizedDescription
             loading = false
+            return false
         }
     }
 
@@ -65,41 +76,39 @@ import WidgetKit
         loading = true
         errorMessage = nil
         do {
-            let district = try await resolver.district(for: location)
-            await load(district: district, latitude: location.coordinate.latitude, longitude: location.coordinate.longitude, explicitSelection: true)
-            if errorMessage == nil {
-                showingDistricts = false
-            }
+            let place = try await resolver.name(of: location)
+            await load(
+                place, latitude: location.coordinate.latitude, longitude: location.coordinate.longitude, isChoice: true)
         } catch {
-            await fallbackToAvcilar(message: error.localizedDescription)
+            await locationFailed((error as? PrayerServiceError ?? .unknownPlace).localizedDescription)
         }
     }
 
-    func reload() async {
-        await load(district: snapshot?.district ?? DefaultLocation.district,
-                   latitude: snapshot?.latitude ?? DefaultLocation.latitude,
-                   longitude: snapshot?.longitude ?? DefaultLocation.longitude)
+    /// Keeps the place that is shown.
+    private func locationFailed(_ message: String) async {
+        loading = false
+        if snapshot == nil { await reload() }
+        errorMessage = message
     }
 
-    func fallbackToAvcilar(message: String) async {
-        await load(district: DefaultLocation.district,
-                   latitude: DefaultLocation.latitude,
-                   longitude: DefaultLocation.longitude)
-        if errorMessage == nil { errorMessage = "Konum bulunamadı; Avcılar gösteriliyor. \(message)" }
-    }
-
-    private func load(district: String, latitude: Double, longitude: Double, explicitSelection: Bool = false) async {
+    @discardableResult
+    private func load(_ place: String, latitude: Double, longitude: Double, isChoice: Bool = false) async -> Bool {
         loading = true
         errorMessage = nil
         defer { loading = false }
         do {
-            let fresh = try await service.fetch(district: district, latitude: latitude, longitude: longitude)
+            let fresh = try await service.fetch(district: place, latitude: latitude, longitude: longitude)
             snapshot = fresh
-            if explicitSelection { SharedSnapshot.defaults.set(true, forKey: SharedSnapshot.selectedKey) }
+            if isChoice {
+                SharedSnapshot.defaults.set(true, forKey: SharedSnapshot.selectedKey)
+                showingPlaces = false
+            }
             SharedSnapshot.save(fresh)
             WidgetCenter.shared.reloadAllTimelines()
+            return true
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = PrayerServiceError.invalidResponse.localizedDescription
+            return false
         }
     }
 }
@@ -123,17 +132,18 @@ import WidgetKit
         case .authorized, .authorizedAlways: manager.requestLocation()
         default:
             requestPending = false
-            onError?("Konum izni kapalı. Sistem Ayarları’ndan izin verin veya bir ilçe seçin.")
+            onError?(localized("Konum izni kapalı. Sistem Ayarları’ndan izin verin veya listeden seçin."))
         }
     }
 
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         Task { @MainActor in
-            if requestPending && (manager.authorizationStatus == .authorized || manager.authorizationStatus == .authorizedAlways) {
-                manager.requestLocation()
-            } else if requestPending && manager.authorizationStatus == .denied {
+            let status = self.manager.authorizationStatus
+            if requestPending && (status == .authorized || status == .authorizedAlways) {
+                self.manager.requestLocation()
+            } else if requestPending && status == .denied {
                 requestPending = false
-                onError?("Konum izni kapalı. Sistem Ayarları’ndan izin verin veya bir ilçe seçin.")
+                onError?(localized("Konum izni kapalı. Sistem Ayarları’ndan izin verin veya listeden seçin."))
             }
         }
     }
@@ -147,7 +157,7 @@ import WidgetKit
     }
 
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
-        let message = "Konum alınamadı: \(error.localizedDescription)"
+        let message = localized("Konum alınamadı. Yeniden deneyin veya listeden seçin.")
         Task { @MainActor in
             requestPending = false
             onError?(message)

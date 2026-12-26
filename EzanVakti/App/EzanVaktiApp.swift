@@ -10,8 +10,12 @@ import SwiftUI
         } label: {
             TimelineView(.periodic(from: .now, by: 30)) { timeline in
                 if let next = store.snapshot?.next(after: timeline.date) {
-                    let minutes = max(0, Int(ceil(next.date.timeIntervalSince(timeline.date) / 60)))
-                    Label("\(next.prayer.title) \(minutes) dk", systemImage: "moon.stars.fill")
+                    Label {
+                        Text(verbatim: "\(next.prayer.title) \(remainingText(from: timeline.date, to: next.date))")
+                    } icon: {
+                        Image(systemName: "moon.stars.fill")
+                    }
+                    .labelStyle(.titleAndIcon)
                 } else {
                     Label("Ezan Vakti", systemImage: "moon.stars.fill")
                 }

@@ -1,18 +1,23 @@
 import Foundation
-import CoreLocation
+#if canImport(FoundationNetworking)
+import FoundationNetworking // Linux, where CI runs the tests
+#endif
 
 enum PrayerServiceError: LocalizedError {
-    case invalidResponse, noDistrict, outsideIstanbul
+    case invalidResponse, unknownPlace, outsideTurkiye
+
     var errorDescription: String? {
         switch self {
-        case .invalidResponse: "Vakit bilgileri alınamadı. İnternet bağlantınızı kontrol edin."
-        case .noDistrict: "İlçe bulunamadı. Başka bir ilçe seçin."
-        case .outsideIstanbul: "Konumunuz İstanbul dışında görünüyor. Lütfen bir İstanbul ilçesi seçin."
+        case .invalidResponse: localized("Vakit bilgileri alınamadı. İnternet bağlantınızı kontrol edin.")
+        case .unknownPlace: localized("Bu yer haritada bulunamadı. Başka bir yer seçin.")
+        case .outsideTurkiye: localized("Konumunuz Türkiye dışında görünüyor. Lütfen bir il veya ilçe seçin.")
         }
     }
 }
 
-struct PrayerService {
+struct PrayerService: Sendable {
+    var session: URLSession = .shared
+
     private struct APIResponse: Decodable {
         let code: Int
         let data: [APIDay]
@@ -42,14 +47,20 @@ struct PrayerService {
         url.queryItems = [
             URLQueryItem(name: "latitude", value: String(latitude)),
             URLQueryItem(name: "longitude", value: String(longitude)),
-            URLQueryItem(name: "method", value: "13")
+            URLQueryItem(name: "method", value: "13"), // Diyanet İşleri Başkanlığı
+            URLQueryItem(name: "timezonestring", value: IstanbulClock.zone.identifier),
         ]
         var request = URLRequest(url: url.url!)
         request.timeoutInterval = 20
-        let (data, response) = try await URLSession.shared.data(for: request)
-        guard (response as? HTTPURLResponse)?.statusCode == 200,
-              let decoded = try? JSONDecoder().decode(APIResponse.self, from: data),
-              decoded.code == 200 else { throw PrayerServiceError.invalidResponse }
+        let (data, response) = try await session.data(for: request)
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw PrayerServiceError.invalidResponse }
+        return try Self.days(from: data)
+    }
+
+    static func days(from data: Data) throws -> [PrayerDay] {
+        guard let decoded = try? JSONDecoder().decode(APIResponse.self, from: data), decoded.code == 200 else {
+            throw PrayerServiceError.invalidResponse
+        }
         return decoded.data.compactMap { item in
             let dateParts = item.date.gregorian.date.split(separator: "-")
             guard dateParts.count == 3 else { return nil }
@@ -63,22 +74,5 @@ struct PrayerService {
             }
             return PrayerDay(date: key, times: times)
         }
-    }
-}
-
-@MainActor final class DistrictResolver {
-    private let geocoder = CLGeocoder()
-
-    func coordinate(for district: String) async throws -> CLLocationCoordinate2D {
-        let placemarks = try await geocoder.geocodeAddressString("\(district), İstanbul, Türkiye", in: nil, preferredLocale: Locale(identifier: "tr_TR"))
-        guard let point = placemarks.first?.location?.coordinate else { throw PrayerServiceError.noDistrict }
-        return point
-    }
-
-    func district(for location: CLLocation) async throws -> String {
-        let placemarks = try await geocoder.reverseGeocodeLocation(location, preferredLocale: Locale(identifier: "tr_TR"))
-        guard let place = placemarks.first, place.administrativeArea?.localizedStandardContains("İstanbul") == true else { throw PrayerServiceError.outsideIstanbul }
-        let candidate = place.subAdministrativeArea ?? place.locality ?? ""
-        return IstanbulDistricts.all.first { $0.compare(candidate, options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "tr_TR")) == .orderedSame } ?? candidate
     }
 }

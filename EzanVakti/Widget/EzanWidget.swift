@@ -33,9 +33,7 @@ struct PrayerProvider: TimelineProvider {
 
     private func resolvedSnapshot(at now: Date) async -> PrayerSnapshot? {
         let cached = SharedSnapshot.load()
-        let hasUpcomingDays = cached?.day(for: now) != nil && cached?.day(for: IstanbulClock.nextDay(now)) != nil
-        let freshEnough = cached.map { now.timeIntervalSince($0.fetchedAt) < 12 * 60 * 60 } ?? false
-        if hasUpcomingDays && freshEnough {
+        if let cached, cached.isCurrent(at: now) {
             widgetLog.info("Widget using shared schedule")
             return cached
         }
@@ -52,7 +50,7 @@ struct PrayerProvider: TimelineProvider {
         } catch {
             widgetLog.error("Widget schedule fetch failed: \(error.localizedDescription, privacy: .public)")
             // Keep a usable cached schedule when a refresh is unavailable.
-            return hasUpcomingDays ? cached : nil
+            return cached?.day(for: now) == nil ? nil : cached
         }
     }
 
@@ -138,7 +136,7 @@ struct EzanWidgetView: View {
 
     private func countdown(to next: PrayerMoment, size: CGFloat) -> some View {
         VStack(alignment: .trailing, spacing: 1) {
-            Text("\(next.prayer.title.uppercased()) VAKTİNE")
+            Text("\(next.prayer.capitals()) VAKTİNE")
                 .font(.system(size: 9, weight: .bold, design: .rounded))
                 .tracking(0.5).foregroundStyle(orange).lineLimit(1)
             Text(timerInterval: entry.date...next.date, countsDown: true, showsHours: true)
@@ -168,7 +166,7 @@ struct EzanWidgetView: View {
         return VStack(alignment: .leading, spacing: 5) {
             locationHeader(snapshot.district, date: displayDate, compact: true)
             Spacer(minLength: 2)
-            Text("\(next.prayer.title.uppercased()) VAKTİNE")
+            Text("\(next.prayer.capitals()) VAKTİNE")
                 .font(.system(size: 8, weight: .bold, design: .rounded))
                 .tracking(0.5).foregroundStyle(orange).lineLimit(1)
             Text(timerInterval: entry.date...next.date, countsDown: true, showsHours: true)

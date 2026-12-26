@@ -1,10 +1,11 @@
 name: EzanVakti
 options:
   bundleIdPrefix: com.halilozel
+  developmentLanguage: tr
 settings:
   base:
     MACOSX_DEPLOYMENT_TARGET: '14.0'
-    SWIFT_VERSION: '5.0'
+    SWIFT_VERSION: '6.0'
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: ''
 targets:
@@ -35,13 +36,22 @@ targets:
         INFOPLIST_FILE: EzanVakti/Resources/Widget-Info.plist
         CODE_SIGN_ENTITLEMENTS: EzanVakti/Resources/Widget.entitlements
         GENERATE_INFOPLIST_FILE: NO
-  EzanVaktiTests:
-    type: bundle.unit-test
+  EzanVaktiUITests:
+    type: bundle.ui-testing
     platform: macOS
     sources:
-      - path: EzanVakti/Tests
+      - path: UITests
     dependencies:
       - target: EzanVakti
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
+schemes:
+  EzanVakti:
+    build:
+      targets:
+        EzanVakti: all
+    run:
+      config: Debug
+    test:
+      targets: [EzanVaktiUITests]
