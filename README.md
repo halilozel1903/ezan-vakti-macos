@@ -9,7 +9,9 @@
 
 Prayer times for Türkiye in the menu bar of your Mac, with desktop widgets. In Turkish and English.
 
-<!-- shots -->
+| The times in English | The times in Turkish | Choose a place |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/panel-en.png" width="220" alt="The times in English"> | <img src="docs/screenshots/panel-tr.png" width="220" alt="The times in Turkish"> | <img src="docs/screenshots/place.png" width="220" alt="Choose a place"> |
 
 ## Features
 
