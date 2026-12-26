@@ -23,7 +23,7 @@ struct PrayerPanel: View {
                 }
                 footer
             }
-            .frame(width: 390, height: 570)
+            .frame(width: 390, height: 640)
             .background {
                 LinearGradient(colors: [Palette.navy, Palette.deep, Palette.navy], startPoint: .topLeading, endPoint: .bottomTrailing)
             }
