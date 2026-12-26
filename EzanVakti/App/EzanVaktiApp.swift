@@ -8,7 +8,7 @@ import SwiftUI
         MenuBarExtra {
             PrayerPanel(store: store)
         } label: {
-            TimelineView(.periodic(from: .now, by: 30)) { timeline in
+            TimelineView(.everyMinute) { timeline in
                 if let next = store.snapshot?.next(after: timeline.date) {
                     Label {
                         Text(verbatim: "\(next.prayer.title) \(remainingText(from: timeline.date, to: next.date))")

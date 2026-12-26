@@ -12,7 +12,7 @@ struct PrayerPanel: View {
     @ObservedObject var store: PrayerStore
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 30)) { timeline in
+        TimelineView(.everyMinute) { timeline in
             let now = timeline.date
             VStack(spacing: 0) {
                 header(now: now)
