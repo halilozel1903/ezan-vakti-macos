@@ -7,6 +7,8 @@ import WidgetKit
     static let shared = PrayerStore()
     @Published private(set) var snapshot: PrayerSnapshot?
     @Published private(set) var loading = false
+    /// The time of the menu bar. It moves on at every full minute.
+    @Published private(set) var now = Date.now
     @Published var errorMessage: String?
     @Published var showingPlaces = false
 
@@ -14,6 +16,7 @@ import WidgetKit
     private let service = PrayerService()
     private let resolver = PlaceResolver()
     private var refreshTimer: Timer?
+    private var minuteTimer: Timer?
 
     init() {
         snapshot = SharedSnapshot.load()
@@ -29,10 +32,20 @@ import WidgetKit
         refreshTimer = .scheduledTimer(withTimeInterval: 30 * 60, repeats: true) { [weak self] _ in
             Task { @MainActor in await self?.refreshIfNeeded() }
         }
+        let nextMinute = Calendar.current.nextDate(after: .now, matching: DateComponents(second: 0), matchingPolicy: .nextTime)
+        let minuteTimer = Timer(fire: nextMinute ?? .now, interval: 60, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.now = .now }
+        }
+        // Also while a menu is open.
+        RunLoop.main.add(minuteTimer, forMode: .common)
+        self.minuteTimer = minuteTimer
         NSWorkspace.shared.notificationCenter.addObserver(
             forName: NSWorkspace.didWakeNotification, object: nil, queue: .main
         ) { [weak self] _ in
-            Task { @MainActor in await self?.refreshIfNeeded() }
+            Task { @MainActor in
+                self?.now = .now
+                await self?.refreshIfNeeded()
+            }
         }
     }
 
