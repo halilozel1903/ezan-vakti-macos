@@ -16,6 +16,7 @@ struct PrayerProvider: TimelineProvider {
     }
     func getSnapshot(in context: Context, completion: @escaping (PrayerEntry) -> Void) {
         widgetLog.info("Widget snapshot requested")
+        nonisolated(unsafe) let completion = completion // WidgetKit accepts the answer from any thread.
         Task {
             let now = Date()
             let snapshot = context.isPreview ? SharedSnapshot.load() : await resolvedSnapshot(at: now)
@@ -24,6 +25,7 @@ struct PrayerProvider: TimelineProvider {
     }
     func getTimeline(in context: Context, completion: @escaping (Timeline<PrayerEntry>) -> Void) {
         widgetLog.info("Widget timeline requested")
+        nonisolated(unsafe) let completion = completion // WidgetKit accepts the answer from any thread.
         Task {
             let now = Date()
             let snapshot = await resolvedSnapshot(at: now)
